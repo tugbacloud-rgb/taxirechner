@@ -76,6 +76,9 @@
         
     </div>
 
+    <!-- Google Maps API with Places library -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCPeVEcMv29FJ3n_NG96ftAq30iJRfTab4&libraries=places"></script>
+
     <script>
         // Google Maps API key placeholder. Replace with your own API key.
         const GOOGLE_MAPS_API_KEY = "AIzaSyCPeVEcMv29FJ3n_NG96ftAq30iJRfTab4";
@@ -143,7 +146,7 @@
             toggleLoading(true);
 
             // Construct the URL for the Google Maps Distance Matrix API
-            const url = `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${encodeURIComponent(origin)}, Frankfurt am Main&destinations=${encodeURIComponent(destination)}, Frankfurt am Main&key=${GOOGLE_MAPS_API_KEY}`;
+            const url = `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${encodeURIComponent(origin)}&destinations=${encodeURIComponent(destination)}&key=${GOOGLE_MAPS_API_KEY}`;
             
             try {
                 const response = await fetch(url);
@@ -240,6 +243,27 @@
                     locateBtn.style.opacity = '1';
                 }
             );
+        };
+        
+        // Function to initialize Autocomplete
+        function initAutocomplete() {
+            // Options to bias results towards Frankfurt
+            const options = {
+                componentRestrictions: { country: "de" },
+                bounds: new google.maps.LatLngBounds(
+                    new google.maps.LatLng(49.98, 8.5),
+                    new google.maps.LatLng(50.2, 8.8)
+                ),
+                strictBounds: false,
+            };
+
+            const autocompleteStart = new google.maps.places.Autocomplete(startInput, options);
+            const autocompleteEnd = new google.maps.places.Autocomplete(endInput, options);
+        }
+
+        // Call initAutocomplete after the API script has loaded
+        window.onload = function() {
+            initAutocomplete();
         };
 
         // Event listeners
